@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class CartPage extends StatelessWidget {
   const CartPage({super.key});
@@ -33,32 +32,14 @@ class CartPage extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 24),
                   child: Column(
                     children: [
-                      _buildCartItem('Rasberry Vanilla', '\$3.00', 'assets/images/rasberry_vanilla.png'),
+                      _buildCartItem(
+                        'Rasberry Vanilla', 
+                        '\$3.00', 
+                        'assets/images/rasberry_vanilla.png'
+                      ),
                     ],
                   ),
                 ),
-              ),
-            ),
-
-            Container(
-              padding: const EdgeInsets.symmetric(vertical: 20),
-              decoration: const BoxDecoration(
-                color: Colors.transparent,
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  SvgPicture.asset(
-                    'assets/images/home.svg',
-                    width: 35,
-                    height: 35,
-                  ),
-                  SvgPicture.asset(
-                    'assets/images/cart.svg',
-                    width: 32,
-                    height: 32,
-                  ),
-                ],
               ),
             ),
           ],

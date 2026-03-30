@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class HomeScreenDonuts extends StatelessWidget {
   const HomeScreenDonuts({super.key});
@@ -74,10 +73,16 @@ class HomeScreenDonuts extends StatelessWidget {
                 Positioned(
                   left: 24,
                   top: 180,
-                  child: _buildFeaturedStackCard(
-                    name: 'Pumpkin Spice',
-                    price: '\$ 4.00',
-                    imagePath: 'assets/images/pumpkin_spice.png',
+                  child: InkWell(
+                    onTap: () {
+                      Navigator.pushNamed(context, '/info');
+                    },
+                    borderRadius: BorderRadius.circular(24),
+                    child: _buildFeaturedStackCard(
+                      name: 'Pumpkin Spice',
+                      price: '\$ 4.00',
+                      imagePath: 'assets/images/pumpkin_spice.png',
+                    ),
                   ),
                 ),
 
@@ -118,31 +123,6 @@ class HomeScreenDonuts extends StatelessWidget {
                     ],
                   ),
                 ),
-
-                Positioned(
-                  left: 0,
-                  top: 816,
-                  child: Container(
-                    width: 414,
-                    height: 80,
-                    color: Colors.transparent,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        SvgPicture.asset(
-                          'assets/images/home.svg',
-                          width: 35,
-                          height: 35,
-                        ),
-                        SvgPicture.asset(
-                          'assets/images/cart.svg',
-                          width: 32,
-                          height: 32,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
               ],
             ),
           ),
@@ -173,31 +153,10 @@ class HomeScreenDonuts extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Image.asset(
-            imagePath,
-            width: 120,
-            height: 120,
-            errorBuilder: (context, error, stackTrace) =>
-                const Icon(Icons.fastfood, size: 60, color: Colors.orange),
-          ),
+          Image.asset(imagePath, width: 120, height: 120),
           const SizedBox(height: 10),
-          Text(
-            name,
-            style: const TextStyle(
-              fontFamily: 'Poppins',
-              fontWeight: FontWeight.w600,
-              fontSize: 14,
-            ),
-          ),
-          Text(
-            price,
-            style: const TextStyle(
-              fontFamily: 'Poppins',
-              fontWeight: FontWeight.w400,
-              color: Colors.grey,
-              fontSize: 12,
-            ),
-          ),
+          Text(name, style: const TextStyle(fontFamily: 'Poppins', fontWeight: FontWeight.w600, fontSize: 14)),
+          Text(price, style: const TextStyle(fontFamily: 'Poppins', color: Colors.grey, fontSize: 12)),
         ],
       ),
     );
@@ -210,23 +169,9 @@ class HomeScreenDonuts extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10),
       child: Row(
         children: [
-          Image.asset(
-            imagePath,
-            width: 60,
-            height: 60,
-            errorBuilder: (context, error, stackTrace) =>
-                const Icon(Icons.cookie, size: 40, color: Colors.pink),
-          ),
+          Image.asset(imagePath, width: 60, height: 60),
           const SizedBox(width: 20),
-          Text(
-            name,
-            style: const TextStyle(
-              fontFamily: 'Poppins',
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: Color(0xFF174C4F),
-            ),
-          ),
+          Text(name, style: const TextStyle(fontFamily: 'Poppins', fontSize: 14, fontWeight: FontWeight.w700, color: Color(0xFF174C4F))),
           const Spacer(),
         ],
       ),

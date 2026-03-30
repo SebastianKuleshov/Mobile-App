@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
 
+import 'package:flutter_application_1/pages/splash_page.dart';
+import 'package:flutter_application_1/pages/sign_in_page.dart';
+import 'package:flutter_application_1/pages/sign_up_page.dart';
+import 'package:flutter_application_1/pages/home_screen.dart';
+import 'package:flutter_application_1/pages/info_page.dart';
 import 'package:flutter_application_1/pages/cart_page.dart';
+import 'package:flutter_application_1/pages/tab_bar.dart';
 
 void main() {
   runApp(const MyApp());
@@ -18,12 +24,16 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.orange,
         useMaterial3: true,
       ),
-      // home: const SplashPage(), 
-      // home: const SignInPage(),
-      // home: const SignUpPage(),
-      // home: const HomeScreenDonuts(),
-      // home: const DonutInfo(),
-      home: const CartPage(),
+
+      initialRoute: '/', 
+      routes: {
+        '/': (context) => const SplashPage(),
+        '/login': (context) => const SignInPage(),
+        '/signup': (context) => const SignUpPage(),
+        '/home': (context) => const CustomBottomNavigationBar(),
+        '/info': (context) => const DonutInfo(),
+        '/cart': (context) => const CartPage(),
+      },
     );
   }
 }

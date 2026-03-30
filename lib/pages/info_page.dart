@@ -16,19 +16,28 @@ class DonutInfo extends StatelessWidget {
                 Positioned(
                   left: 20,
                   top: 50,
-                  child: Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(15),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
-                          blurRadius: 10,
-                        )
-                      ],
+                  child: GestureDetector(
+                    onTap: () {
+                      Navigator.pop(context); 
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(15),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.05),
+                            blurRadius: 10,
+                          )
+                        ],
+                      ),
+                      child: const Icon(
+                        Icons.arrow_back_ios_new, 
+                        size: 18, 
+                        color: Color(0xFF174C4F)
+                      ),
                     ),
-                    child: const Icon(Icons.arrow_back_ios_new, size: 18, color: Color(0xFF174C4F)),
                   ),
                 ),
                 Center(
@@ -123,7 +132,8 @@ class DonutInfo extends StatelessWidget {
                   width: double.infinity,
                   height: 60,
                   child: ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                    },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFFFF9666),
                       shape: RoundedRectangleBorder(
